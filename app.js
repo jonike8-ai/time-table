@@ -48,8 +48,13 @@ dog.onclick = () => {
   say(pick(lines), pick(['jump','tilt','shake']), '🐾');
 };
 function greet() {
+  const nicks = {
+    'avatar-him.png': 'Папа',
+    'avatar-her.png': 'Мама'
+  };
+  const nick = nicks[me.avatar] || me.name;
   const theme = S.themes.find(t => t.day === todayNum());
-  say(`Привет, ${me.name}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}.`, 'jump', '🐾');
+  say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}.`, 'jump', '🐾');
 }
 function onScore(n) {
   if (n >= 9) say('Шедевр! Гав-гав!', 'jump', '❤️');
