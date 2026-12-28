@@ -123,7 +123,7 @@ function tile(t, slot) {
     return h('span', {class:'row'}, h('img', {class:'ava sm', src:p.avatar, alt:p.name}), r && r.score ? `${r.score}/10` : '—');
   });
   return h('article', {class:'item'},
-    h('button', {class:'poster', onclick: () => editor(t)}, url ? h('img', {src:url, alt:t.name, loading:'lazy', referrerpolicy:'no-referrer'}) : t.name),
+    h('button', {class:'poster', onclick: () => viewer(t), 'aria-label':`Открыть: ${t.name}`}, url ? h('img', {src:url, alt:t.name, loading:'lazy', referrerpolicy:'no-referrer'}) : t.name),
     h('div', {class:'meta'}, h('b', {}, t.name), h('span', {}, `${KINDS[t.kind]} · ${STATUS[t.status]}`),
       h('div', {class:'row'}, marks),
       link ? h('a', {href:link, target:'_blank', rel:'noopener'}, 'Смотреть ↗') : null,
@@ -153,6 +153,23 @@ function listView() {
 function open(...kids) { document.body.append(toby); dlg.replaceChildren(...kids.filter(Boolean)); if (!dlg.open) dlg.showModal(); }
 dlg.addEventListener('close', () => document.body.append(toby));
 const closeBtn = () => h('button', {type:'button', class:'ghost', onclick: () => dlg.close()}, 'Закрыть');
+function viewer(t) {
+  const url = safeUrl(t.poster_url), link = safeUrl(t.link);
+  const reviews = S.profiles.map(p => {
+    const r = S.ratings.find(r => r.title_id === t.id && r.user_id === p.id);
+    return h('div', {class:'review'}, h('img', {class:'ava', src:p.avatar, alt:''}),
+      h('div', {class:'grow'}, h('div', {class:'row'}, h('b', {class:'grow'}, p.name), h('span', {class:'score'}, r && r.score ? `★ ${r.score}/10` : 'без оценки')),
+        h('p', {class:'text'}, r && r.comment || 'Комментария пока нет.')));
+  });
+  open(
+    url ? h('img', {class:'cover', src:url, alt:'', referrerpolicy:'no-referrer'}) : null,
+    h('h2', {}, t.name), h('p', {class:'tags'}, `${KINDS[t.kind]} · ${STATUS[t.status]}`),
+    h('p', {class:'text'}, t.description || 'Описания пока нет. Добавить можно через «Редактировать».'),
+    link ? h('p', {}, h('a', {class:'watch', href:link, target:'_blank', rel:'noopener'}, 'Смотреть ↗')) : null,
+    h('h2', {}, 'Оценки и комментарии'), ...reviews,
+    h('p', {class:'row'}, h('button', {onclick: () => editor(t)}, 'Редактировать'), closeBtn()));
+  dlg.scrollTop = 0;
+}
 function editor(t, day) {
   const mine = t && S.ratings.find(r => r.title_id === t.id && r.user_id === me.id);
   let score = mine ? mine.score : null;
@@ -162,38 +179,36 @@ function editor(t, day) {
   const poster = h('input', {type:'url', value: t && t.poster_url || '', placeholder:'https://…'});
   const link = h('input', {type:'url', value: t && t.link || '', placeholder:'https://…'});
   const comment = h('textarea', {rows:3}, mine && mine.comment || '');
+  const about = h('textarea', {rows:5, maxlength:3000}, t && t.description || '');
   const scores = h('div', {class:'scores'});
   const drawScores = () => scores.replaceChildren(...Array.from({length:10}, (_, i) =>
     h('button', {type:'button', class: score === i + 1 ? 'on' : '', onclick: () => { score = score === i + 1 ? null : i + 1; drawScores(); if (score) onScore(score); }}, String(i + 1))));
   drawScores();
-  const others = t ? S.profiles.filter(p => p.id !== me.id).map(p => {
-    const r = S.ratings.find(r => r.title_id === t.id && r.user_id === p.id);
-    return r ? h('p', {class:'row'}, h('img', {class:'ava sm', src:p.avatar, alt:''}), h('span', {class:'grow'}, `${p.name}: ${r.score ? r.score + '/10' : 'без оценки'}${r.comment ? ' · ' + r.comment : ''}`)) : null;
-  }) : [];
   const save = h('button', {}, 'Сохранить');
   open(h('form', {onsubmit: async ev => {
     ev.preventDefault();
     if (!name.value.trim()) return;
     save.disabled = true;
     try {
-      const row = {name:name.value.trim(), kind:kind.value, status:status.value, poster_url:poster.value.trim() || null, link:link.value.trim() || null};
+      const row = {name:name.value.trim(), kind:kind.value, status:status.value, poster_url:poster.value.trim() || null, link:link.value.trim() || null, description:about.value.trim() || null};
       const saved = t ? await q(db.from('titles').update(row).eq('id', t.id).select().single())
                       : await q(db.from('titles').insert(row).select().single());
       t = saved; // повторное нажатие после ошибки не создаст дубль
       if (score || comment.value.trim() || mine)
         await q(db.from('ratings').upsert({title_id:saved.id, user_id:me.id, score, comment:comment.value.trim() || null, updated_at:new Date().toISOString()}));
       if (day) await q(db.from('schedule').upsert({week_start:iso(week), day, title_id:saved.id}, {onConflict:'week_start,day,title_id', ignoreDuplicates:true}));
-      dlg.close(); await refresh();
+      await refresh();
+      if (day) dlg.close(); else viewer(saved);
       if (saved.status === 'watched') say(`«${saved.name}» досмотрели. Ура!`, 'jump', '🎉');
       else if (saved.status === 'dropped') say('Бросаем? Ну и правильно.', 'shake');
       else say('Записал!', 'jump', '🐾');
     } finally { save.disabled = false; }
   }},
     h('h2', {}, t ? t.name : 'Новое произведение'),
-    h('label', {}, 'Название'), name, h('label', {}, 'Тип'), kind, h('label', {}, 'Статус'), status,
+    h('label', {}, 'Название'), name, h('label', {}, 'Описание'), about, h('label', {}, 'Тип'), kind, h('label', {}, 'Статус'), status,
     h('label', {}, 'Ссылка на постер (адрес картинки)'), poster, h('label', {}, 'Ссылка, где смотреть'), link,
-    h('label', {}, 'Моя оценка'), scores, h('label', {}, 'Мой комментарий'), comment, others,
-    h('p', {class:'row'}, save, closeBtn(),
+    h('label', {}, 'Моя оценка'), scores, h('label', {}, 'Мой комментарий'), comment,
+    h('p', {class:'row'}, save, t ? h('button', {type:'button', class:'ghost', onclick: () => viewer(t)}, 'Назад') : closeBtn(),
       t ? h('button', {type:'button', class:'link-btn', onclick: async () => {
         if (!confirm(`Удалить «${t.name}» вместе с оценками обоих?`)) return;
         await q(db.from('titles').delete().eq('id', t.id)); dlg.close(); await refresh(); say('Удалил.', 'shake');
