@@ -54,13 +54,13 @@ function greet() {
   };
   const nick = nicks[me.avatar] || me.name;
   const theme = S.themes.find(t => t.day === todayNum());
-  say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}.`, 'jump', '🐾');
+  say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}`, 'jump', '🐾');
 }
 function onScore(n) {
   if (n >= 9) say('Шедевр! Гав-гав!', 'jump', '❤️');
-  else if (n >= 7) say('Хорошо зашло, одобряю.', 'jump', '🐾');
-  else if (n >= 5) say('Ну, под попкорн сойдёт.', 'tilt', '🍿');
-  else say('Фу. Лучше бы погуляли.', 'shake', '💤');
+  else if (n >= 7) say('Хорошо зашло, одобряю', 'jump', '🐾');
+  else if (n >= 5) say('Ну, под вкусняшки сойдёт', 'tilt', '🍿');
+  else say('Фу. Лучше бы погуляли', 'shake', '💤');
 }
 
 /* ---------- Данные ---------- */
