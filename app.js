@@ -90,7 +90,7 @@ function loginScreen() {
 function render() {
   const tabBtn = (id, text) => h('button', {class: tab === id ? 'on' : '', onclick: () => { tab = id; render(); }}, text);
   app.replaceChildren(
-    h('header', {}, h('h1', {}, 'Anime-day'),
+    h('header', {}, h('h1', {}, 'Расписание'),
       S.profiles.map(p => h('img', {class:'ava', src:p.avatar, alt:p.name, title:p.name})),
       h('button', {class:'ghost', onclick: async () => { await db.auth.signOut(); toby.hidden = true; loginScreen(); }}, 'Выйти')),
     h('nav', {}, tabBtn('week', 'Неделя'), tabBtn('list', 'Все просмотры')),
