@@ -53,7 +53,7 @@ const wave = () => play('wave');
 function waitSleep() {
   if (current === 'sleep') rest();
   clearTimeout(sleepTimer);
-  sleepTimer = setTimeout(() => play('sleep'), 5000);
+  sleepTimer = setTimeout(() => play('sleep'), 7000);
 }
 ['pointerdown', 'keydown', 'scroll'].forEach(e => document.addEventListener(e, waitSleep, {passive: true}));
 waitSleep();
@@ -97,8 +97,8 @@ function greet() {
   say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}`, '', '🐾');
 }
 function onScore(n) {
-  if (n >= 9) say('Шедевр! Гав-гав!', 'jump', '❤️');
-  else if (n >= 7) say('Хорошо зашло, одобряю', 'jump', '🐾');
+  if (n >= 9) say('Шедевр! Гав-гав!', '', '❤️');
+  else if (n >= 7) say('Хорошо зашло, одобряю', '', '🐾');
   else if (n >= 5) say('Ну, под вкусняшки сойдёт', 'tilt', '🍿');
   else say('Фу. Лучше бы погуляли', 'shake', '💤');
 }
