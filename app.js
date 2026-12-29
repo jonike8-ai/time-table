@@ -251,7 +251,7 @@ function editor(t, day) {
   }},
     h('h2', {}, t ? t.name : 'Новое произведение'),
     h('label', {}, 'Название'), name, h('label', {}, 'Описание'), about, h('label', {}, 'Тип'), kind, h('label', {}, 'Статус'), status,
-    h('label', {}, 'Ссылка на постер (адрес картинки)'), poster, h('label', {}, 'Ссылка, где смотреть'), link,
+    h('label', {}, 'Ссылка на постер (адрес картинки)'), poster, posterSearch(name, kind, poster, link, about), h('label', {}, 'Ссылка, где смотреть'), link,
     h('label', {}, 'Моя оценка'), scores, h('label', {}, 'Мой комментарий'), comment,
     h('p', {class:'row'}, save, t ? h('button', {type:'button', class:'ghost', onclick: () => viewer(t)}, 'Назад') : closeBtn(),
       t ? h('button', {type:'button', class:'link-btn', onclick: async () => {
