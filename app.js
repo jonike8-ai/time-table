@@ -88,7 +88,7 @@ function greet() {
   };
   const nick = nicks[me.avatar] || me.name;
   const theme = S.themes.find(t => t.day === todayNum());
-  say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}`, 'jump', '🐾');
+  say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}`, '', '🐾');
 }
 function onScore(n) {
   if (n >= 9) say('Шедевр! Гав-гав!', 'jump', '❤️');
