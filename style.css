@@ -89,3 +89,5 @@ dialog button.ghost {
 }
 button:active, .watch:active { transform: scale(.96); }
 button:hover { filter: brightness(1.12); }
+.watch{border-radius:999px}
+.found button{border-radius:12px}
