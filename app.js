@@ -67,6 +67,7 @@ function say(text, move = 'tilt', emoji) {
   dog.className = ''; void dog.offsetWidth; dog.className = move;
   clearTimeout(hush); hush = setTimeout(() => { bubble.hidden = true; toby.classList.remove('talk'); }, 4500);
   if (emoji) burst(emoji);
+  if (emoji) window.ambientPulse?.();
 }
 function burst(emoji) {
   const r = dog.getBoundingClientRect(), box = dlg.open ? dlg : document.getElementById('fx');
