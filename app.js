@@ -70,8 +70,13 @@ function say(text, move = 'tilt', emoji) {
 }
 function burst(emoji) {
   const r = dog.getBoundingClientRect(), box = dlg.open ? dlg : document.getElementById('fx');
-  for (let i = 0; i < 8; i++) {
-    const p = h('span', {class:'p', style:`left:${r.left + 30 + Math.random()*50}px;top:${r.top + 30}px;--x:${Math.random()*160-110}px;animation-delay:${i*60}ms`}, emoji);
+  const cx = r.left + r.width / 2, cy = r.top + r.height * 0.5; // центр Тоби
+  const count = 9;
+  for (let i = 0; i < count; i++) {
+    const angle = Math.PI + Math.PI * i / (count - 1); // полукруг: слева, сверху, справа
+    const dist = r.width * 0.65 + Math.random() * 25;
+    const x = Math.cos(angle) * dist, y = Math.sin(angle) * dist - 20;
+    const p = h('span', {class:'p', style:`left:${cx - 13}px;top:${cy - 18}px;--x:${x}px;--y:${y}px;animation-delay:${i * 50}ms`}, emoji);
     box.append(p); setTimeout(() => p.remove(), 2200);
   }
 }
