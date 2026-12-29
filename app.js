@@ -37,8 +37,10 @@ async function wave() {
   waveUrl = URL.createObjectURL(blob); // новый адрес, чтобы взмах начинался сначала
   dogImg.src = waveUrl;
   waveTimer = setTimeout(() => dogImg.src = 'toby-idle.webp', 3825);
+}
 let hush;
-function say(text, move = 'tilt', emoji,if (emoji === '🐾') wave();) {
+function say(text, move = 'tilt', emoji) {
+  if (emoji === '🐾') wave();
   if (dlg.open) dlg.append(toby);
   toby.hidden = false; toby.classList.add('talk'); bubble.textContent = text; bubble.hidden = false;
   dog.className = ''; void dog.offsetWidth; dog.className = move;
