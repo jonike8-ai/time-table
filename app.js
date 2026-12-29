@@ -85,7 +85,7 @@ dog.onclick = () => {
   if (line === 'Гав! Я за хрумки и газяву отвечаю') return say(line, '', '🍿');
   if (line === 'Я всё вижу: кто-то не поставил оценку') return say(line, 'tilt', '🐾');
   if (line === 'Как-то мало игрушек на кровати') return say(line, 'tilt', '🐾');
-  say(line, 'jump', '🐾');
+  say(line, '', '🐾');
 };
 function greet() {
   const nicks = {
