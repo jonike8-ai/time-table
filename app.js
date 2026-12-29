@@ -87,7 +87,6 @@ dog.onclick = () => {
   if (line === 'Как-то мало игрушек на кровати') return say(line, 'tilt', '🐾');
   say(line, 'jump', '🐾');
 };
-};
 function greet() {
   const nicks = {
     'avatar-him.png': 'Папа',
