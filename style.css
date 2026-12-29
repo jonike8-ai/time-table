@@ -1,4 +1,4 @@
-:root{--bg:#505050;--card:#e8e2da;--card2:#f6f3ee;--ink:#2b2b2b;--red:#6b5b8a;--muted:#66605c;--light:#f5f5f5}
+:root{--bg:#505050;--card:#e8e2da;--card2:#f6f3ee;--ink:#2b2b2b;--red:#505050;--muted:#66605c;--light:#f5f5f5}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--light);font:16px/1.45 "Montserrat",system-ui,sans-serif;padding-bottom:170px}
@@ -7,7 +7,7 @@ h1,h2{font-family:"Comfortaa",system-ui,sans-serif;font-style:normal;font-weight
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--red);color:#fff}
 button.ghost{background:transparent;border:1px solid currentColor;color:inherit}
-input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #b89f86;background:#fffaf2;color:var(--ink)}
+input,select,textarea{width:100%;padding:10px;border-radius:999px;border:1px solid #b89f86;background:#fffaf2;color:var(--ink)}
 label{display:block;margin:10px 0 4px;font-size:14px}
 .banner{display:block;width:calc(100% + 24px);margin:0 -12px;max-height:300px;object-fit:cover}
 header{display:flex;align-items:center;gap:10px;padding:10px 0}
