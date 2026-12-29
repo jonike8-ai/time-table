@@ -49,7 +49,7 @@ dialog::backdrop{background:#000a}
 @keyframes jump{30%{transform:translateY(-34px)}55%{transform:translateY(0) scale(1.06,.94)}75%{transform:translateY(-12px)}}
 @keyframes tilt{35%,70%{transform:rotate(-11deg)}}
 @keyframes shake{20%,60%{transform:rotate(7deg)}40%,80%{transform:rotate(-7deg)}}
-@keyframes fly{to{transform:translate(var(--x),-160px);opacity:0}}
+@keyframes fly{70%{opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 dialog #toby:not(.talk){display:none}
 dialog #dog{width:128px}
