@@ -53,7 +53,7 @@ const wave = () => play('wave');
 function waitSleep() {
   if (current === 'sleep') rest();
   clearTimeout(sleepTimer);
-  sleepTimer = setTimeout(() => play('sleep'), 15000);
+  sleepTimer = setTimeout(() => play('sleep'), 5000);
 }
 ['pointerdown', 'keydown', 'scroll'].forEach(e => document.addEventListener(e, waitSleep, {passive: true}));
 waitSleep();
