@@ -81,7 +81,12 @@ dog.onclick = () => {
   if (watching.length && Math.random() < .5) return say(`Тоби советует: «${pick(watching).name}»`, 'jump', '🍿');
   const line = pick(lines);
   if (line === 'Принесите вкусняшки') return say(line, '', '🍿');
-  say(line, pick(['jump','tilt','shake']), '🐾');
+  if (line === 'Ещё одну серию? Я не против') return say(line, '', '🎉');
+  if (line === 'Гав! Я за хрумки и газяву отвечаю') return say(line, '', '🍿');
+  if (line === 'Я всё вижу: кто-то не поставил оценку') return say(line, 'tilt', '🐾');
+  if (line === 'Как-то мало игрушек на кровати') return say(line, 'tilt', '🐾');
+  say(line, 'jump', '🐾');
+};
 };
 function greet() {
   const nicks = {
