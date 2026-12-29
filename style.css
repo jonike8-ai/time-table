@@ -38,7 +38,7 @@ nav button.on{background:var(--red)}
 dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(94vw,480px);max-height:90vh;padding:16px}
 dialog::backdrop{background:#000a}
 #toby{position:fixed;right:6px;bottom:0;z-index:5;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
-#dog{pointer-events:auto;background:none;padding:0;width:110px;transform-origin:50% 100%;animation:breathe 3.5s ease-in-out infinite}
+#dog{pointer-events:auto;background:none;padding:0;width:157px;transform-origin:50% 100%;animation:breathe 3.5s ease-in-out infinite}
 #dog img{width:100%;display:block;filter:drop-shadow(0 0 6px #f4e9d877)}
 #dog.jump{animation:jump .7s}
 #dog.tilt{animation:tilt .9s}
@@ -52,7 +52,7 @@ dialog::backdrop{background:#000a}
 @keyframes fly{to{transform:translate(var(--x),-160px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 dialog #toby:not(.talk){display:none}
-dialog #dog{width:90px}
+dialog #dog{width:128px}
 dialog h2{overflow-wrap:anywhere}
 .cover{display:block;width:100%;max-width:220px;margin:0 auto;border-radius:12px}
 .tags{color:var(--red);font-weight:600;margin:0}
