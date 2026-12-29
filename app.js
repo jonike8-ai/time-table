@@ -28,16 +28,35 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
 const dogImg = dog.querySelector('img');
 dogImg.src = 'toby-idle.webp';
-const waveFile = fetch('toby-wave.webp').then(r => r.blob());
-let waveTimer, waveUrl;
-async function wave() {
-  const blob = await waveFile;
-  clearTimeout(waveTimer);
-  URL.revokeObjectURL(waveUrl);
-  waveUrl = URL.createObjectURL(blob); // новый адрес, чтобы взмах начинался сначала
-  dogImg.src = waveUrl;
-  waveTimer = setTimeout(() => dogImg.src = 'toby-idle.webp', 3825);
+const anims = {wave: 3825, sleep: 6980}; // длительность, мс
+const files = {};
+for (const n in anims) files[n] = fetch(`toby-${n}.webp`).then(r => r.blob());
+let animTimer, animUrl, current = 'idle', sleepTimer;
+
+function rest() {
+  clearTimeout(animTimer);
+  current = 'idle';
+  dogImg.src = 'toby-idle.webp';
 }
+async function play(name) {
+  current = name;
+  const blob = await files[name];
+  if (current !== name) return; // пока грузилось, Тоби переключили
+  clearTimeout(animTimer);
+  URL.revokeObjectURL(animUrl);
+  animUrl = URL.createObjectURL(blob);
+  dogImg.src = animUrl;
+  animTimer = setTimeout(rest, anims[name]);
+}
+const wave = () => play('wave');
+
+function waitSleep() {
+  if (current === 'sleep') rest();
+  clearTimeout(sleepTimer);
+  sleepTimer = setTimeout(() => play('sleep'), 60000);
+}
+['pointerdown', 'keydown', 'scroll'].forEach(e => document.addEventListener(e, waitSleep, {passive: true}));
+waitSleep();
 let hush;
 function say(text, move = 'tilt', emoji) {
   if (emoji === '🐾') wave();
