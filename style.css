@@ -44,7 +44,7 @@ dialog::backdrop{background:#000a}
 #dog.tilt{animation:tilt .9s}
 #dog.shake{animation:shake .6s}
 #bubble{pointer-events:auto;background:var(--card2);color:var(--ink);border:2px solid var(--red);border-radius:16px 16px 4px 16px;padding:8px 12px;max-width:240px;margin-right:40px;font-size:14px}
-.p{position:fixed;z-index:30;font-size:26px;pointer-events:none;animation:fly 1.3s ease-out forwards}
+.p{position:fixed;z-index:4;font-size:26px;pointer-events:none;animation:fly 1.4s ease-out both}
 @keyframes breathe{50%{transform:scale(1.025)}}
 @keyframes jump{30%{transform:translateY(-34px)}55%{transform:translateY(0) scale(1.06,.94)}75%{transform:translateY(-12px)}}
 @keyframes tilt{35%,70%{transform:rotate(-11deg)}}
