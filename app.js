@@ -159,7 +159,7 @@ function weekView() {
       const items = S.schedule.filter(s => s.day === day);
       return h('section', {class:'card day' + (current && day === todayNum() ? ' today' : '')},
         h('div', {class:'row'},
-          h('h2', {class:'grow'}, `${name}, ${short(addDays(week, i))}`),
+          h('h2', {class:'grow'}, name, h('small', {}, short(addDays(week, i)))),
           h('button', {class:'theme', title:'Изменить тему', onclick: () => editTheme(day, theme)}, theme ? theme.label : 'Тема'),
           h('button', {onclick: () => pickForDay(day), 'aria-label':`Добавить: ${name}`}, '+')),
         items.length ? h('div', {class:'grid'}, items.map(s => tile(S.titles.find(t => t.id === s.title_id), s))) : null);
