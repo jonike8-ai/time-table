@@ -66,3 +66,26 @@ dialog h2{overflow-wrap:anywhere}
 .score{color:var(--red);font-weight:600}
 header .ghost,.week-nav .ghost{border-color:#cfcfcf}
 nav button.on{box-shadow:0 0 0 2px #e8e2da}
+/* ---------- Стеклянные кнопки ---------- */
+button:not(:where(#dog,.poster,.link-btn,.theme,.scores button,.found button)),
+nav button, button.ghost, .watch {
+  background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.06)), rgba(107,91,138,.55);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(0,0,0,.22);
+  color: #fff;
+  transition: transform .15s, filter .15s;
+}
+/* неактивные вкладки и второстепенные кнопки на тёмном фоне: прозрачнее */
+nav button:not(.on), header .ghost, .week-nav .ghost {
+  background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.05));
+}
+/* второстепенные кнопки в светлых окнах: тёмный текст, чтобы читался */
+dialog button.ghost {
+  background: rgba(107,91,138,.14);
+  border-color: rgba(107,91,138,.45);
+  color: var(--ink);
+}
+button:active, .watch:active { transform: scale(.96); }
+button:hover { filter: brightness(1.12); }
