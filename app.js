@@ -26,8 +26,19 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- Тоби ---------- */
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
+const dogImg = dog.querySelector('img');
+dogImg.src = 'toby-idle.webp';
+const waveFile = fetch('toby-wave.webp').then(r => r.blob());
+let waveTimer, waveUrl;
+async function wave() {
+  const blob = await waveFile;
+  clearTimeout(waveTimer);
+  URL.revokeObjectURL(waveUrl);
+  waveUrl = URL.createObjectURL(blob); // новый адрес, чтобы взмах начинался сначала
+  dogImg.src = waveUrl;
+  waveTimer = setTimeout(() => dogImg.src = 'toby-idle.webp', 3825);
 let hush;
-function say(text, move = 'tilt', emoji) {
+function say(text, move = 'tilt', emoji,if (emoji === '🐾') wave();) {
   if (dlg.open) dlg.append(toby);
   toby.hidden = false; toby.classList.add('talk'); bubble.textContent = text; bubble.hidden = false;
   dog.className = ''; void dog.offsetWidth; dog.className = move;
