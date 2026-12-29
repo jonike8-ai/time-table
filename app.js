@@ -78,7 +78,7 @@ function burst(emoji) {
 dog.onclick = () => {
   const watching = S.titles.filter(t => t.status === 'watching' || t.status === 'planned');
   const lines = ['Гав! Я за хрумки и газяву отвечаю', 'Принесите вкусняшки', 'Ещё одну серию? Я не против', 'Я всё вижу: кто-то не поставил оценку', 'Как-то мало игрушек на кровати'];
-  if (watching.length && Math.random() < .5) return say(`Тоби советует: «${pick(watching).name}»`, 'jump', '🍿');
+  if (watching.length && Math.random() < .5) return say(`Тоби советует: «${pick(watching).name}»`, '', '🍿');
   const line = pick(lines);
   if (line === 'Принесите вкусняшки') return say(line, '', '🍿');
   if (line === 'Ещё одну серию? Я не против') return say(line, '', '🎉');
