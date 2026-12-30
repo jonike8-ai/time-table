@@ -28,7 +28,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
 const dogImg = dog.querySelector('img');
 dogImg.src = 'toby-idle.webp';
-const anims = {wave: 3825, sleep: 6980, joy: 2520, snack: 1980}; // длительность, мс
+const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980}; // длительность, мс
 const files = {};
 for (const n in anims) files[n] = fetch(`toby-${n}.webp`).then(r => r.blob());
 let animTimer, animUrl, current = 'idle', sleepTimer;
