@@ -28,7 +28,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
 const dogImg = dog.querySelector('img');
 dogImg.src = 'toby-idle.webp';
-const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495}; // длительность, мс
+const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495, note: 3630}; // длительность, мс
 const files = {};
 for (const n in anims) files[n] = fetch(`toby-${n}.webp`).then(r => r.blob());
 let animTimer, animUrl, current = 'idle', sleepTimer;
@@ -64,6 +64,7 @@ function say(text, move = 'tilt', emoji) {
   if (emoji === '🍿') play('snack');
   if (emoji === '🧸') play('goose');
   if (emoji === '🎬') play('glasses');
+  if (emoji === '📝') play('note');
   if (dlg.open) dlg.append(toby);
   toby.hidden = false; toby.classList.add('talk'); bubble.textContent = text; bubble.hidden = false;
   dog.className = ''; void dog.offsetWidth; dog.className = move;
@@ -180,7 +181,7 @@ function tile(t, slot) {
     h('div', {class:'meta'}, h('b', {}, t.name), h('span', {}, `${KINDS[t.kind]} · ${STATUS[t.status]}`),
       h('div', {class:'row'}, marks),
       link ? h('a', {href:link, target:'_blank', rel:'noopener'}, 'Смотреть ↗') : null,
-      slot ? h('button', {class:'link-btn', onclick: async () => { await q(db.from('schedule').delete().eq('id', slot.id)); await refresh(); say('Убрал из расписания.'); }}, 'Убрать из дня') : null));
+      slot ? h('button', {class:'link-btn', onclick: async () => { await q(db.from('schedule').delete().eq('id', slot.id)); await refresh(); say('Убрал из расписания.', '', '📝'); }}, 'Убрать из дня') : null));
 }
 const options = (map, value, any) => [any ? h('option', {value:''}, any) : null,
   ...Object.entries(map).map(([k, v]) => h('option', {value:k, selected: k === value}, v))];
@@ -252,9 +253,9 @@ function editor(t, day) {
       if (day) await q(db.from('schedule').upsert({week_start:iso(week), day, title_id:saved.id}, {onConflict:'week_start,day,title_id', ignoreDuplicates:true}));
       await refresh();
       if (day) dlg.close(); else viewer(saved);
-      if (saved.status === 'watched') say(`«${saved.name}» досмотрели. Ура!`, 'jump', '🎉');
+      if (saved.status === 'watched') say(`«${saved.name}» досмотрели. Ура!`, '', '🎉');
       else if (saved.status === 'dropped') say('Бросаем? Ну и правильно.', 'shake');
-      else say('Записал!', 'jump', '🐾');
+      else say('Записал!', '', '📝');
     } finally { save.disabled = false; }
   }},
     h('h2', {}, t ? t.name : 'Новое произведение'),
@@ -264,7 +265,7 @@ function editor(t, day) {
     h('p', {class:'row'}, save, t ? h('button', {type:'button', class:'ghost', onclick: () => viewer(t)}, 'Назад') : closeBtn(),
       t ? h('button', {type:'button', class:'link-btn', onclick: async () => {
         if (!confirm(`Удалить «${t.name}» вместе с оценками обоих?`)) return;
-        await q(db.from('titles').delete().eq('id', t.id)); dlg.close(); await refresh(); say('Удалил.', 'shake');
+        await q(db.from('titles').delete().eq('id', t.id)); dlg.close(); await refresh(); say('Удалил.', '', '📝');;
       }}, 'Удалить') : null)));
 }
 function pickForDay(day) {
@@ -275,14 +276,14 @@ function pickForDay(day) {
     h('p', {}, h('button', {onclick: () => editor(null, day)}, '+ Новое произведение')),
     free.length ? h('div', {}, h('label', {}, 'Или из списка'), sel, h('p', {}, h('button', {onclick: async () => {
       await q(db.from('schedule').insert({week_start:iso(week), day, title_id:sel.value}));
-      dlg.close(); await refresh(); say('Поставил в расписание!', 'jump', '🍿');
+      dlg.close(); await refresh(); say('Поставил в расписание!', '', '📝');
     }}, 'Добавить'))) : null,
     closeBtn());
 }
 async function editTheme(day, theme) {
   const label = (prompt(`Тема дня: ${DAYS[day - 1]}`, theme ? theme.label : '') || '').trim();
   if (!label) return;
-  await q(db.from('day_themes').update({label}).eq('day', day)); await refresh(); say('Новая тема принята.');
+  await q(db.from('day_themes').update({label}).eq('day', day)); await refresh(); say('Новая тема принята.', '', '📝');
 }
 async function backup() {
   const [titles, ratings, schedule, day_themes] = await Promise.all(['titles','ratings','schedule','day_themes'].map(n => q(db.from(n).select())));
