@@ -28,7 +28,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
 const dogImg = dog.querySelector('img');
 dogImg.src = 'toby-idle.webp';
-const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650}; // длительность, мс
+const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495}; // длительность, мс
 const files = {};
 for (const n in anims) files[n] = fetch(`toby-${n}.webp`).then(r => r.blob());
 let animTimer, animUrl, current = 'idle', sleepTimer;
@@ -63,6 +63,7 @@ function say(text, move = 'tilt', emoji) {
   if (emoji === '❤️' || emoji === '🎉') play('joy');
   if (emoji === '🍿') play('snack');
   if (emoji === '🧸') play('goose');
+  if (emoji === '🎬') play('glasses');
   if (dlg.open) dlg.append(toby);
   toby.hidden = false; toby.classList.add('talk'); bubble.textContent = text; bubble.hidden = false;
   dog.className = ''; void dog.offsetWidth; dog.className = move;
@@ -85,7 +86,7 @@ function burst(emoji) {
 dog.onclick = () => {
   const watching = S.titles.filter(t => t.status === 'watching' || t.status === 'planned');
   const lines = ['Гав! Я за хрумки и газяву отвечаю', 'Принесите вкусняшки', 'Ещё одну серию? Я не против', 'Я всё вижу: кто-то не поставил оценку', 'Как-то мало игрушек на кровати'];
-  if (watching.length && Math.random() < .5) return say(`Тоби советует: «${pick(watching).name}»`, '', '🍿');
+  if (watching.length && Math.random() < .5) return say(`Тоби советует: «${pick(watching).name}»`, '', '🎬');
   const line = pick(lines);
   if (line === 'Принесите вкусняшки') return say(line, '', '🍿');
   if (line === 'Ещё одну серию? Я не против') return say(line, '', '🎉');
