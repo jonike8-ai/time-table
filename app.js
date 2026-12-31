@@ -28,7 +28,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
 const dogImg = dog.querySelector('img');
 dogImg.src = 'toby-idle.webp';
-const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495, note: 3630, facepalm: 3045}; // длительность, мс
+const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495, note: 3630, facepalm: 3045, paw: 2765}; // длительность, мс
 const files = {};
 for (const n in anims) files[n] = fetch(`toby-${n}.webp`).then(r => r.blob());
 let animTimer, animUrl, current = 'idle', sleepTimer;
@@ -66,6 +66,7 @@ function say(text, move = 'tilt', emoji) {
   if (emoji === '🎬') play('glasses');
   if (emoji === '📝') play('note');
   if (emoji === '🙈') play('facepalm');
+  if (emoji === '✋') play('paw');
   if (dlg.open) dlg.append(toby);
   toby.hidden = false; toby.classList.add('talk'); bubble.textContent = text; bubble.hidden = false;
   dog.className = ''; void dog.offsetWidth; dog.className = move;
@@ -93,7 +94,7 @@ dog.onclick = () => {
   if (line === 'Принесите вкусняшки') return say(line, '', '🍿');
   if (line === 'Ещё одну серию? Я не против') return say(line, '', '🎉');
   if (line === 'Гав! Я за хрумки и газяву отвечаю') return say(line, '', '🍿');
-  if (line === 'Я всё вижу: кто-то не поставил оценку') return say(line, 'tilt', '🐾');
+  if (line === 'Я всё вижу: кто-то не поставил оценку') return say(line, '', '✋');
   if (line === 'Как-то мало игрушек на кровати') return say(line, '', '🧸');
   say(line, '', '🐾');
 };
