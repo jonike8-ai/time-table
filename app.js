@@ -28,7 +28,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
 const dogImg = dog.querySelector('img');
 dogImg.src = 'toby-idle.webp';
-const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495, note: 3630, facepalm: 3045, paw: 2765}; // длительность, мс
+const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495, note: 3630, facepalm: 3045, paw: 2765, santa: 3620}; // длительность, мс
 const files = {};
 for (const n in anims) files[n] = fetch(`toby-${n}.webp`).then(r => r.blob());
 let animTimer, animUrl, current = 'idle', sleepTimer;
@@ -67,6 +67,7 @@ function say(text, move = 'tilt', emoji) {
   if (emoji === '📝') play('note');
   if (emoji === '🙈') play('facepalm');
   if (emoji === '✋') play('paw');
+  if (emoji === '🎄') play('santa');
   if (dlg.open) dlg.append(toby);
   toby.hidden = false; toby.classList.add('talk'); bubble.textContent = text; bubble.hidden = false;
   dog.className = ''; void dog.offsetWidth; dog.className = move;
@@ -105,7 +106,11 @@ function greet() {
   };
   const nick = nicks[me.avatar] || me.name;
   const theme = S.themes.find(t => t.day === todayNum());
-  say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}`, '', '🐾');
+  const d = new Date();
+  const holiday = (d.getMonth() === 11 && d.getDate() >= 25) || (d.getMonth() === 0 && d.getDate() <= 10);
+  const hello = holiday ? `С наступающим, ${nick}!` : `Привет, ${nick}!`;
+  const text = `${d.getMonth() === 0 && holiday ? `С Новым годом, ${nick}!` : hello} Сегодня у нас: ${theme ? theme.label : 'что захотим'}`;
+  say(text, '', holiday ? '🎄' : '🐾');
 }
 function onScore(n) {
   if (n >= 9) say('Шедевр! Гав-гав!', '', '❤️');
