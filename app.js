@@ -28,7 +28,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const toby = document.getElementById('toby'), dog = document.getElementById('dog'), bubble = document.getElementById('bubble');
 const dogImg = dog.querySelector('img');
 dogImg.src = 'toby-idle.webp';
-const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495, note: 3630}; // длительность, мс
+const anims = {wave: 3825, sleep: 4050, joy: 2520, snack: 1980, goose: 3650, glasses: 3495, note: 3630, facepalm: 3045}; // длительность, мс
 const files = {};
 for (const n in anims) files[n] = fetch(`toby-${n}.webp`).then(r => r.blob());
 let animTimer, animUrl, current = 'idle', sleepTimer;
@@ -65,6 +65,7 @@ function say(text, move = 'tilt', emoji) {
   if (emoji === '🧸') play('goose');
   if (emoji === '🎬') play('glasses');
   if (emoji === '📝') play('note');
+  if (emoji === '🙈') play('facepalm');
   if (dlg.open) dlg.append(toby);
   toby.hidden = false; toby.classList.add('talk'); bubble.textContent = text; bubble.hidden = false;
   dog.className = ''; void dog.offsetWidth; dog.className = move;
@@ -109,7 +110,7 @@ function onScore(n) {
   if (n >= 9) say('Шедевр! Гав-гав!', '', '❤️');
   else if (n >= 7) say('Хорошо зашло, одобряю', '', '🐾');
   else if (n >= 5) say('Ну, под вкусняшки сойдёт', 'tilt', '🍿');
-  else say('Фу. Лучше бы погуляли', 'shake', '💤');
+  else say('Фу. Лучше бы погуляли', '', '🙈');
 }
 
 /* ---------- Данные ---------- */
