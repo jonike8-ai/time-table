@@ -89,7 +89,7 @@ function burst(emoji) {
 }
 dog.onclick = () => {
   const watching = S.titles.filter(t => t.status === 'watching' || t.status === 'planned');
-  const lines = ['Гав! Я за хрумки и газяву отвечаю', 'Принесите вкусняшки', 'Ещё одну серию? Я не против', 'Я всё вижу: кто-то не поставил оценку', 'Как-то мало игрушек на кровати'];
+  const lines = ['Гав! Я за хрумки и газяву отвечаю', 'Принесите вкусняшки', 'Ещё одну серию? Я не против', 'Я всё вижу: кто-то не поставил оценку', 'Как-то мало игрушек на кровати', 'С Новым годом! Где мои подарки?'];
   if (watching.length && Math.random() < .5) return say(`Тоби советует: «${pick(watching).name}»`, '', '🎬');
   const line = pick(lines);
   if (line === 'Принесите вкусняшки') return say(line, '', '🍿');
@@ -97,6 +97,7 @@ dog.onclick = () => {
   if (line === 'Гав! Я за хрумки и газяву отвечаю') return say(line, '', '🍿');
   if (line === 'Я всё вижу: кто-то не поставил оценку') return say(line, '', '✋');
   if (line === 'Как-то мало игрушек на кровати') return say(line, '', '🧸');
+  if (line === 'С Новым годом! Где мои подарки?') return say(line, '', '🎄');
   say(line, '', '🐾');
 };
 function greet() {
@@ -106,11 +107,7 @@ function greet() {
   };
   const nick = nicks[me.avatar] || me.name;
   const theme = S.themes.find(t => t.day === todayNum());
-  const d = new Date();
-  const holiday = (d.getMonth() === 11 && d.getDate() >= 25) || (d.getMonth() === 0 && d.getDate() <= 10);
-  const hello = holiday ? `С наступающим, ${nick}!` : `Привет, ${nick}!`;
-  const text = `${d.getMonth() === 0 && holiday ? `С Новым годом, ${nick}!` : hello} Сегодня у нас: ${theme ? theme.label : 'что захотим'}`;
-  say(text, '', holiday ? '🎄' : '🐾');
+  say(`Привет, ${nick}! Сегодня у нас: ${theme ? theme.label : 'что захотим'}`, '', '🐾');
 }
 function onScore(n) {
   if (n >= 9) say('Шедевр! Гав-гав!', '', '❤️');
